@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "QuickNote — Alt+S Sticky",
+  "version": "1.0.0",
+  "description": "Instant floating sticky note on any page. Alt+S to toggle. Auto-saves everything.",
+  "permissions": ["storage", "activeTab", "commands"],
+  "commands": {
+    "toggle-note": {
+      "suggested_key": {
+        "default": "Alt+S"
+      },
+      "description": "Toggle sticky note"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "icons": {
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "action": {
+    "default_icon": "icon.png",
+    "default_title": "QuickNote (Alt+S)"
+  }
+}

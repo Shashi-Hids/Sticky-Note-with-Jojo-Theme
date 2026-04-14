@@ -1,0 +1,314 @@
+/* =====================================================
+   QuickNote Styles — Modern floating sticky panel
+   ===================================================== */
+
+#quicknote-root {
+  all: initial;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  color: #e4e4e7;
+  position: fixed;
+  top: 0; right: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+}
+
+/* ---------- Panel ---------- */
+#qn-panel {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 360px;
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(145deg, #18181b 0%, #1e1e24 50%, #18181b 100%);
+  border: 1px solid rgba(250, 204, 21, 0.15);
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 1px rgba(250, 204, 21, 0.05),
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(250, 204, 21, 0.05);
+  overflow: hidden;
+  pointer-events: auto;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#qn-panel.qn-visible {
+  transform: translateX(0) scale(1);
+  opacity: 1;
+}
+#qn-panel.qn-hidden {
+  transform: translateX(20px) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Header ---------- */
+#qn-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.02);
+}
+#qn-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  color: #fafafa;
+}
+#qn-logo {
+  font-size: 18px;
+}
+#qn-badge {
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(250, 204, 21, 0.1);
+  color: #facc15;
+  transition: all 0.2s;
+}
+#qn-badge.qn-saved {
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+}
+#qn-actions {
+  display: flex;
+  gap: 4px;
+}
+#qn-actions button {
+  all: unset;
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 13px;
+  transition: background 0.15s;
+}
+#qn-actions button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Tabs ---------- */
+#qn-tabs {
+  display: flex;
+  padding: 8px 12px 0;
+  gap: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.qn-tab {
+  all: unset;
+  cursor: pointer;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #71717a;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  margin-bottom: -1px;
+}
+.qn-tab:hover {
+  color: #a1a1aa;
+}
+.qn-tab-active {
+  color: #facc15 !important;
+  border-bottom-color: #facc15 !important;
+}
+
+/* ---------- Tab content ---------- */
+.qn-tab-content {
+  display: none;
+  flex: 1;
+  overflow-y: auto;
+}
+.qn-tab-visible {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Note tab ---------- */
+#qn-textarea {
+  all: unset;
+  display: block;
+  width: 100%;
+  min-height: 260px;
+  max-height: 50vh;
+  padding: 16px;
+  font-family: 'Segoe UI', -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #e4e4e7;
+  resize: none;
+  box-sizing: border-box;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+#qn-textarea::placeholder {
+  color: #52525b;
+}
+#qn-textarea:focus {
+  outline: none;
+}
+
+/* ---------- Tasks tab ---------- */
+#qn-task-input-wrap {
+  display: flex;
+  gap: 6px;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+#qn-task-input {
+  all: unset;
+  flex: 1;
+  padding: 8px 12px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  font-size: 13px;
+  color: #e4e4e7;
+}
+#qn-task-input::placeholder { color: #52525b; }
+#qn-task-add {
+  all: unset;
+  cursor: pointer;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(250, 204, 21, 0.15);
+  color: #facc15;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  transition: background 0.15s;
+}
+#qn-task-add:hover { background: rgba(250, 204, 21, 0.25); }
+
+#qn-task-list {
+  list-style: none;
+  padding: 8px 16px;
+  margin: 0;
+  overflow-y: auto;
+  max-height: 300px;
+}
+.qn-task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  font-size: 13px;
+}
+.qn-task-item label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  flex: 1;
+}
+.qn-task-item input[type="checkbox"] {
+  accent-color: #facc15;
+  width: 15px;
+  height: 15px;
+}
+.qn-task-done label {
+  text-decoration: line-through;
+  color: #52525b;
+}
+.qn-task-del {
+  all: unset;
+  cursor: pointer;
+  font-size: 11px;
+  color: #52525b;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.15s;
+}
+.qn-task-del:hover { color: #ef4444; background: rgba(239,68,68,0.1); }
+
+/* ---------- Links tab ---------- */
+#qn-save-link {
+  all: unset;
+  cursor: pointer;
+  display: block;
+  margin: 12px 16px;
+  padding: 10px;
+  text-align: center;
+  background: rgba(250, 204, 21, 0.08);
+  border: 1px dashed rgba(250, 204, 21, 0.2);
+  border-radius: 8px;
+  color: #facc15;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+#qn-save-link:hover {
+  background: rgba(250, 204, 21, 0.15);
+}
+#qn-link-list {
+  list-style: none;
+  padding: 4px 16px 12px;
+  margin: 0;
+  overflow-y: auto;
+  max-height: 300px;
+}
+.qn-link-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.qn-link-item a {
+  color: #60a5fa;
+  text-decoration: none;
+  font-size: 13px;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 280px;
+}
+.qn-link-item a:hover { text-decoration: underline; }
+.qn-link-del {
+  all: unset;
+  cursor: pointer;
+  font-size: 11px;
+  color: #52525b;
+  padding: 4px;
+  border-radius: 4px;
+}
+.qn-link-del:hover { color: #ef4444; }
+
+/* ---------- Footer ---------- */
+#qn-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 11px;
+  color: #52525b;
+}
+#qn-hint {
+  background: rgba(255,255,255,0.04);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 10px;
+}
+
+/* ---------- Scrollbar ---------- */
+#quicknote-root ::-webkit-scrollbar { width: 4px; }
+#quicknote-root ::-webkit-scrollbar-track { background: transparent; }
+#quicknote-root ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
